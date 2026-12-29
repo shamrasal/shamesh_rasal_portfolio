@@ -8,14 +8,13 @@ export const portfolio: PortfolioData = {
       "Senior Full Stack Developer",
       "React & Next.js Engineer",
       "Real-Time Systems Builder",
-      "AWS Solutions Architect",
     ],
     summary:
-      "Full Stack Developer with 5 years of experience (including 1 year of internship) building scalable web, gaming, and real-time applications with React.js, Next.js, Node.js, TypeScript, and AWS. Specialized in real-time systems (SSE/WebSockets), interactive PixiJS-based gaming platforms, and live financial data visualizations. AWS Certified Solutions Architect with a track record of leading delivery teams and shipping production systems with zero post-release defects.",
+      "Full Stack Developer with 4+ years of experience building scalable web, gaming, and real-time applications with React.js, Next.js, Node.js, TypeScript, and AWS. Specialized in real-time systems (SSE/WebSockets), interactive PixiJS-based gaming platforms, and live financial data visualizations. Track record of leading delivery teams and shipping production systems with zero post-release defects.",
     email: "shameshrasal77@gmail.com",
     phone: "7219407077",
     location: "Pune, Maharashtra",
-    resumePath: "/Black%20and%20White%20Corporate%20Resume%20(1).pdf",
+    resumePath: "/Shamesh_Rasal_Resume.pdf",
   },
   social: [
     {
@@ -44,7 +43,7 @@ export const portfolio: PortfolioData = {
     },
   ],
   stats: [
-    { id: "experience", label: "Years Experience", value: 5, suffix: "+" },
+    { id: "experience", label: "Years Experience", value: 4, suffix: "+" },
     { id: "games", label: "PixiJS Games Shipped", value: 5 },
     { id: "performance", label: "Render Performance Gain", value: 37, suffix: "%" },
     { id: "team", label: "Developers Led", value: 5 },
@@ -212,14 +211,14 @@ export const portfolio: PortfolioData = {
     {
       id: "cloud",
       title: "Cloud & DevOps",
-      items: ["AWS (EC2, S3, RDS, VPC)", "Vercel", "Supabase", "Render", "CI/CD"],
+      items: ["AWS (EC2, S3, RDS, VPC)", "Docker", "Vercel", "Supabase", "Render", "CI/CD"],
     },
   ],
   techOrbit: [
     {
       id: "react",
       name: "React",
-      years: 5,
+      years: 4,
       projects: 12,
       experience: "Production SPAs, design systems, and performance tuning",
     },
@@ -233,7 +232,7 @@ export const portfolio: PortfolioData = {
     {
       id: "node",
       name: "Node.js",
-      years: 5,
+      years: 4,
       projects: 10,
       experience: "REST APIs, real-time services, and integrations",
     },
@@ -242,7 +241,7 @@ export const portfolio: PortfolioData = {
       name: "AWS",
       years: 3,
       projects: 6,
-      experience: "EC2, S3, RDS, VPC, certified Solutions Architect",
+      experience: "EC2, S3, RDS, VPC",
     },
     {
       id: "pixi",
@@ -261,10 +260,10 @@ export const portfolio: PortfolioData = {
   ],
   achievements: [
     {
-      id: "aws-cert",
-      title: "AWS Certified Solutions Architect",
-      description: "Validated cloud architecture skills for scalable production systems.",
-      category: "certification",
+      id: "aws-course",
+      title: "AWS Solutions Architect Exam Preparation",
+      description: "Completed the Solutions Architect – Associate exam preparation course by Scaler.",
+      category: "learning",
       year: "2024",
     },
     {
