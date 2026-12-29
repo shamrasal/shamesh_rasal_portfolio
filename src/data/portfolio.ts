@@ -20,7 +20,7 @@ export const portfolio: PortfolioData = {
     {
       id: "linkedin",
       label: "LinkedIn",
-      href: "www.linkedin.com/in/shamesh-rasal-89b87a97",
+      href: "https://www.linkedin.com/in/shamesh-rasal-89b87a97",
       icon: "linkedin",
     },
     {
