@@ -5,7 +5,7 @@ import confetti from "canvas-confetti";
 import { portfolio } from "@/data/portfolio";
 import { contactFormSchema, type ContactFormValues } from "@/lib/contact-schema";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
-import { Section } from "@/components/layout/section";
+import { Title } from "@/components/motion/title";
 import { GlassCard } from "@/components/ui/glass-card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,6 +23,7 @@ export function ContactForm() {
   });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [copied, setCopied] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -61,30 +62,41 @@ export function ContactForm() {
     }
   };
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(portfolio.personal.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // The address is also visible on the page, so nothing is lost.
+    }
+  };
+
   return (
-    <Section
-      id="contact"
-      title="Contact"
-      subtitle="Let's build something ambitious — reach out for collaborations or senior frontend roles."
-    >
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <GlassCard className="space-y-3 text-sm text-zinc-300">
-          <p>
-            <span className="text-zinc-500">Email</span>
-            <br />
+    <section id="contact" className="band contact" data-scene>
+      <Title>Have a hard real-time problem?</Title>
+      <div className="reach">
+        <div>
+          <p className="lead">Write to me about senior full stack roles. I work from Pune and remotely.</p>
+          <a className="mail" href={`mailto:${portfolio.personal.email}`}>
             {portfolio.personal.email}
+          </a>
+          <p className="mt-3">
+            <a className="underline" href={`tel:+91${portfolio.personal.phone}`}>{portfolio.personal.phone}</a>
           </p>
-          <p>
-            <span className="text-zinc-500">Phone</span>
-            <br />
-            {portfolio.personal.phone}
+          <p className="row">
+            <button type="button" className="btn solid" onClick={copyEmail} aria-live="polite">
+              {copied ? "Copied" : "Copy email"}
+            </button>
+            {portfolio.social
+              .filter((link) => link.href.startsWith("http"))
+              .map((link) => (
+                <a key={link.id} className="btn" href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}
+                </a>
+              ))}
           </p>
-          <p>
-            <span className="text-zinc-500">Location</span>
-            <br />
-            {portfolio.personal.location}
-          </p>
-        </GlassCard>
+        </div>
         <GlassCard>
           <form onSubmit={onSubmit} className="space-y-4" noValidate>
             <div>
@@ -95,7 +107,7 @@ export function ContactForm() {
                 onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
                 aria-invalid={!!errors.name}
               />
-              {errors.name ? <p className="text-xs text-red-400 mt-1">{errors.name}</p> : null}
+              {errors.name ? <p className="text-sm text-red-300 mt-1">{errors.name}</p> : null}
             </div>
             <div>
               <Label htmlFor="email">Email</Label>
@@ -106,7 +118,7 @@ export function ContactForm() {
                 onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
                 aria-invalid={!!errors.email}
               />
-              {errors.email ? <p className="text-xs text-red-400 mt-1">{errors.email}</p> : null}
+              {errors.email ? <p className="text-sm text-red-300 mt-1">{errors.email}</p> : null}
             </div>
             <div>
               <Label htmlFor="subject">Subject (optional)</Label>
@@ -122,16 +134,16 @@ export function ContactForm() {
                 id="message"
                 value={values.message}
                 onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
-                className="flex min-h-[120px] w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50"
+                className="flex min-h-[120px] w-full border-2 border-white/40 bg-transparent px-4 py-3 text-base text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 aria-invalid={!!errors.message}
               />
               {errors.message ? (
-                <p className="text-xs text-red-400 mt-1">{errors.message}</p>
+                <p className="text-sm text-red-300 mt-1">{errors.message}</p>
               ) : null}
             </div>
-            {serverError ? <p className="text-sm text-red-400">{serverError}</p> : null}
+            {serverError ? <p className="text-base text-red-300">{serverError}</p> : null}
             {status === "success" ? (
-              <p className="text-sm text-emerald-400" role="status">
+              <p className="text-base font-semibold text-white" role="status">
                 Message sent successfully. I&apos;ll get back to you soon.
               </p>
             ) : null}
@@ -141,6 +153,6 @@ export function ContactForm() {
           </form>
         </GlassCard>
       </div>
-    </Section>
+    </section>
   );
 }

@@ -51,9 +51,9 @@ export function CommandPalette() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-[80] bg-black/60" />
         <Dialog.Content
-          className="fixed left-1/2 top-[15%] z-[90] w-[min(92vw,560px)] -translate-x-1/2 rounded-2xl glass p-4 focus:outline-none"
+          className="fixed left-1/2 top-[15%] z-[90] w-[min(92vw,560px)] -translate-x-1/2 bg-ink border-2 border-white/40 p-4 focus:outline-none"
           aria-label="Command palette"
         >
           <Dialog.Title className="sr-only">Command palette</Dialog.Title>
@@ -63,19 +63,19 @@ export function CommandPalette() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <div className="mt-3 max-h-72 overflow-y-auto">
+          <div className="mt-3 max-h-72 overflow-y-auto" data-lenis-prevent>
             {Object.keys(groups).length === 0 ? (
-              <p className="px-2 py-6 text-center text-sm text-zinc-500">No results</p>
+              <p className="px-2 py-6 text-center text-base text-zinc-300">No results</p>
             ) : (
               Object.entries(groups).map(([group, groupItems]) => (
                 <div key={group} className="mb-3">
-                  <p className="px-2 text-xs uppercase tracking-wide text-zinc-500">{group}</p>
+                  <p className="px-2 text-sm font-semibold text-zinc-300">{group}</p>
                   <ul>
                     {groupItems.map((item) => (
                       <li key={item.id}>
                         <button
                           type="button"
-                          className="w-full text-left rounded-lg px-2 py-2 text-sm text-zinc-200 hover:bg-white/10"
+                          className="w-full cursor-pointer text-left px-2 py-2 text-base text-white hover:bg-white/10"
                           onClick={() => {
                             runCommand(item);
                             setOpen(false);
@@ -91,7 +91,7 @@ export function CommandPalette() {
               ))
             )}
           </div>
-          <p className="mt-2 text-xs text-zinc-500">Press Esc to close · Ctrl/Cmd+K</p>
+          <p className="mt-2 text-sm text-zinc-300">Press Esc to close · Ctrl/Cmd+K</p>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

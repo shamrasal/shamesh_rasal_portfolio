@@ -11,6 +11,8 @@ export const portfolio: PortfolioData = {
     ],
     summary:
       "Full Stack Developer with 4+ years of experience building scalable web, gaming, and real-time applications with React.js, Next.js, Node.js, TypeScript, and AWS. Specialized in real-time systems (SSE/WebSockets), interactive PixiJS-based gaming platforms, and live financial data visualizations. Track record of leading delivery teams and shipping production systems with zero post-release defects.",
+    intro:
+      "Senior full stack developer in Pune. I build real-time web apps, browser games and live financial charts with React, Next.js, Node.js and TypeScript.",
     email: "shameshrasal77@gmail.com",
     phone: "7219407077",
     location: "Pune, Maharashtra",
@@ -43,10 +45,10 @@ export const portfolio: PortfolioData = {
     },
   ],
   stats: [
-    { id: "experience", label: "Years Experience", value: 4, suffix: "+" },
-    { id: "games", label: "PixiJS Games Shipped", value: 5 },
-    { id: "performance", label: "Render Performance Gain", value: 37, suffix: "%" },
-    { id: "team", label: "Developers Led", value: 5 },
+    { id: "experience", label: "years of experience", value: 4, suffix: "+" },
+    { id: "games", label: "PixiJS games shipped", value: 5 },
+    { id: "performance", label: "render performance gain", value: 37, suffix: "%" },
+    { id: "team", label: "developers led", value: 5 },
   ],
   experience: [
     {
@@ -144,8 +146,7 @@ export const portfolio: PortfolioData = {
         { label: "SEO", value: "SSR-first pages" },
       ],
       liveUrl: "https://www.majhghar.com/",
-      githubUrl: "#",
-      image: "/window.svg",
+      art: "homes",
     },
     {
       id: "gaming-platform",
@@ -169,7 +170,7 @@ export const portfolio: PortfolioData = {
         { label: "Games shipped", value: "5" },
         { label: "Performance", value: "37% faster render" },
       ],
-      image: "/file.svg",
+      art: "game",
     },
   ],
   skills: [
@@ -212,50 +213,6 @@ export const portfolio: PortfolioData = {
       id: "cloud",
       title: "Cloud & DevOps",
       items: ["AWS (EC2, S3, RDS, VPC)", "Docker", "Vercel", "Supabase", "Render", "CI/CD"],
-    },
-  ],
-  techOrbit: [
-    {
-      id: "react",
-      name: "React",
-      years: 4,
-      projects: 12,
-      experience: "Production SPAs, design systems, and performance tuning",
-    },
-    {
-      id: "next",
-      name: "Next.js",
-      years: 4,
-      projects: 8,
-      experience: "SSR/SSG, App Router, SEO-first product pages",
-    },
-    {
-      id: "node",
-      name: "Node.js",
-      years: 4,
-      projects: 10,
-      experience: "REST APIs, real-time services, and integrations",
-    },
-    {
-      id: "aws",
-      name: "AWS",
-      years: 3,
-      projects: 6,
-      experience: "EC2, S3, RDS, VPC",
-    },
-    {
-      id: "pixi",
-      name: "PixiJS",
-      years: 2,
-      projects: 5,
-      experience: "Interactive games and canvas performance",
-    },
-    {
-      id: "typescript",
-      name: "TypeScript",
-      years: 4,
-      projects: 10,
-      experience: "Strict typing across full stack codebases",
     },
   ],
   achievements: [
@@ -341,17 +298,14 @@ export const portfolio: PortfolioData = {
       "PixiJS",
       "Pune",
     ],
-    ogImage: "/window.svg",
+    url: "https://shameshrasalportfolio.vercel.app",
   },
   navSections: [
     { id: "hero", label: "Home" },
-    { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
-    { id: "skills", label: "Skills" },
     { id: "projects", label: "Projects" },
-    { id: "tech-stack", label: "Tech Stack" },
+    { id: "skills", label: "Skills" },
     { id: "achievements", label: "Achievements" },
-    { id: "resume", label: "Resume" },
     { id: "contact", label: "Contact" },
   ],
 };

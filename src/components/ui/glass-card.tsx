@@ -8,6 +8,6 @@ export function GlassCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("glass rounded-2xl p-6", className)}>{children}</div>
+    <div className={cn("panel", className)}>{children}</div>
   );
 }

@@ -29,7 +29,7 @@ export type ProjectCaseStudy = {
   metrics: { label: string; value: string }[];
   liveUrl?: string;
   githubUrl?: string;
-  image: string;
+  art: "homes" | "game";
 };
 
 export type SkillCategory = {
@@ -61,19 +61,11 @@ export type Certification = {
   date: string;
 };
 
-export type TechOrbitItem = {
-  id: string;
-  name: string;
-  years: number;
-  projects: number;
-  experience: string;
-};
-
 export type PortfolioSeo = {
   title: string;
   description: string;
   keywords: string[];
-  ogImage: string;
+  url: string;
 };
 
 export type PortfolioData = {
@@ -82,6 +74,7 @@ export type PortfolioData = {
     legalName: string;
     titles: string[];
     summary: string;
+    intro: string;
     email: string;
     phone: string;
     location: string;
@@ -92,7 +85,6 @@ export type PortfolioData = {
   experience: ExperienceItem[];
   projects: ProjectCaseStudy[];
   skills: SkillCategory[];
-  techOrbit: TechOrbitItem[];
   achievements: Achievement[];
   education: EducationItem[];
   certifications: Certification[];
